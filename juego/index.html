@@ -41,29 +41,27 @@
           </div>
         </fieldset>
 
+        <h2 class="bloque">Tipos de pregunta</h2>
         <fieldset>
-          <legend>Tiempo</legend>
-          <div class="pills">
-            <label><input type="radio" name="tiempo" value="30"><span>30 s</span></label>
-            <label><input type="radio" name="tiempo" value="60"><span>60 s</span></label>
-            <label><input type="radio" name="tiempo" value="120"><span>120 s</span></label>
-            <label><input type="radio" name="tiempo" value="180"><span>180 s</span></label>
-          </div>
-        </fieldset>
-
-        <fieldset>
-          <legend>Operaciones</legend>
+          <legend class="sr-only">Tipos de pregunta</legend>
           <div class="pills">
             <label><input type="checkbox" name="op" value="+"><span>+ Suma</span></label>
             <label><input type="checkbox" name="op" value="-"><span>− Resta</span></label>
             <label><input type="checkbox" name="op" value="x"><span>× Multiplicación</span></label>
             <label><input type="checkbox" name="op" value="/"><span>÷ División</span></label>
+            <label><input type="checkbox" id="porcentajes"><span>% Porcentajes</span></label>
+            <label><input type="checkbox" id="fracciones"><span>½ Fracciones</span></label>
           </div>
         </fieldset>
+        <label id="campo-huecos" class="check">
+          <input type="checkbox" id="huecos">
+          <span>Preguntas con hueco en + − × ÷ (por ejemplo, ? × 7 = 56)</span>
+        </label>
 
+        <h2 class="bloque">Números</h2>
         <div class="grid">
           <label id="campo-suma" class="campo">
-            <span>Cifras en sumas y restas</span>
+            <span>Cifras en +, − y %</span>
             <select id="cifras-suma">
               <option value="1">1 cifra</option>
               <option value="2">2 cifras</option>
@@ -87,19 +85,65 @@
               <option value="2">2 cifras</option>
             </select>
           </label>
-          <label class="campo">
-            <span>Decimales</span>
+          <label id="campo-decimales" class="campo">
+            <span>Decimales en + − × ÷</span>
             <select id="decimales">
               <option value="0">Sin decimales</option>
               <option value="1">1 decimal</option>
               <option value="2">2 decimales</option>
             </select>
           </label>
+          <label id="campo-denominador" class="campo">
+            <span>Denominadores</span>
+            <select id="cifras-denominador">
+              <option value="1">1 cifra (2–9)</option>
+              <option value="2">2 cifras (10–20)</option>
+            </select>
+          </label>
         </div>
-
         <label id="campo-negativos" class="check">
           <input type="checkbox" id="negativos">
-          <span>Permitir resultados negativos en restas</span>
+          <span>Permitir resultados negativos (restas y fracciones)</span>
+        </label>
+
+        <h2 class="bloque">Partida</h2>
+        <fieldset>
+          <legend>Duración</legend>
+          <div class="pills">
+            <label><input type="radio" name="modo" value="tiempo"><span>Por tiempo</span></label>
+            <label><input type="radio" name="modo" value="preguntas"><span>Por número de preguntas</span></label>
+          </div>
+        </fieldset>
+        <fieldset id="campo-tiempo">
+          <legend>Tiempo</legend>
+          <div class="pills">
+            <label><input type="radio" name="tiempo" value="30"><span>30 s</span></label>
+            <label><input type="radio" name="tiempo" value="60"><span>1 min</span></label>
+            <label><input type="radio" name="tiempo" value="120"><span>2 min</span></label>
+            <label><input type="radio" name="tiempo" value="180"><span>3 min</span></label>
+            <label><input type="radio" name="tiempo" value="300"><span>5 min</span></label>
+            <label><input type="radio" name="tiempo" value="600"><span>10 min</span></label>
+          </div>
+        </fieldset>
+        <fieldset id="campo-preguntas">
+          <legend>Preguntas</legend>
+          <div class="pills">
+            <label><input type="radio" name="preguntas" value="10"><span>10</span></label>
+            <label><input type="radio" name="preguntas" value="20"><span>20</span></label>
+            <label><input type="radio" name="preguntas" value="30"><span>30</span></label>
+            <label><input type="radio" name="preguntas" value="50"><span>50</span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Respuesta</legend>
+          <div class="pills">
+            <label><input type="radio" name="respuesta" value="escrita"><span>Escrita</span></label>
+            <label><input type="radio" name="respuesta" value="opciones"><span>Opción múltiple (4)</span></label>
+          </div>
+        </fieldset>
+        <label class="check">
+          <input type="checkbox" id="penalizar">
+          <span>Restar 1 punto por cada fallo</span>
         </label>
 
         <label class="campo">
@@ -113,7 +157,7 @@
 
         <div class="acciones">
           <button id="empezar" type="submit" class="primario">Empezar</button>
-          <button id="ver-records" type="button" class="secundario">Ver récords</button>
+          <button id="ver-records" type="button" class="secundario">Récords y estadísticas</button>
         </div>
       </form>
     </section>
@@ -121,26 +165,36 @@
     <!-- Pantalla 2: partida -->
     <section id="pantalla-partida" hidden>
       <div class="marcador">
-        <span>Tiempo: <strong id="tiempo">0</strong> s</span>
-        <span>Aciertos: <strong id="puntaje">0</strong></span>
+        <span id="progreso"></span>
+        <span><span class="marca-ok" aria-label="aciertos">✓ <strong id="aciertos">0</strong></span>
+          <span class="marca-mal" aria-label="fallos">✗ <strong id="fallos">0</strong></span></span>
       </div>
       <p id="problema" class="problema" aria-live="polite"></p>
-      <input id="respuesta" class="respuesta" type="text" inputmode="decimal" autocomplete="off" aria-label="Respuesta">
-      <p class="ayuda">Escribe la respuesta; al acertar pasa sola a la siguiente. Puedes usar punto o coma.</p>
+
+      <div id="zona-escrita">
+        <input id="respuesta" class="respuesta" type="text" inputmode="decimal" autocomplete="off" aria-label="Respuesta">
+        <p class="ayuda">Al acertar pasa sola a la siguiente. Puedes usar punto o coma, y fracciones como 3/4.</p>
+      </div>
+      <div id="zona-opciones" class="opciones" hidden></div>
+      <p id="aviso" class="aviso" aria-live="polite"></p>
+
       <div class="acciones">
+        <button id="saltar" type="button" class="secundario">Saltar (cuenta como fallo)</button>
         <button id="salir" type="button" class="secundario">Salir sin guardar</button>
       </div>
     </section>
 
     <!-- Pantalla 3: resultados -->
     <section id="pantalla-resultados" hidden>
-      <p class="final">¡Tiempo!</p>
-      <p class="puntaje-final"><strong id="puntaje-final">0</strong> aciertos</p>
+      <p class="final" id="titulo-final">¡Tiempo!</p>
+      <p class="puntaje-final"><strong id="ritmo-final">0</strong> por minuto</p>
+      <p id="detalle-final" class="detalle-final"></p>
       <p id="mensaje-record" class="mejor"></p>
-      <p id="resumen-resultado" class="resumen"></p>
+      <p id="resumen-resultado" class="resumen centrado"></p>
+      <div id="estadisticas-resultado"></div>
       <h2>Récords con esta configuración</h2>
       <table class="tabla">
-        <thead><tr><th>#</th><th>Nombre</th><th>Aciertos</th><th>Fecha</th></tr></thead>
+        <thead><tr><th>#</th><th>Nombre</th><th>Por min</th><th>Neto</th><th>Fecha</th></tr></thead>
         <tbody id="tabla-resultados"></tbody>
       </table>
       <div class="acciones">
@@ -149,19 +203,23 @@
       </div>
     </section>
 
-    <!-- Pantalla 4: records -->
+    <!-- Pantalla 4: records y estadisticas -->
     <section id="pantalla-records" hidden>
-      <h2>Récords</h2>
+      <h2>Récords y estadísticas</h2>
       <p id="sin-records" class="resumen" hidden>Todavía no hay partidas guardadas en este navegador.</p>
-      <label id="campo-records" class="campo">
-        <span>Configuración</span>
-        <select id="records-config"></select>
-      </label>
-      <table id="tabla-records-contenedor" class="tabla">
-        <thead><tr><th>#</th><th>Nombre</th><th>Aciertos</th><th>Fecha</th></tr></thead>
-        <tbody id="tabla-records"></tbody>
-      </table>
-      <p class="nota">Los récords se guardan en este navegador y dispositivo.</p>
+      <div id="contenido-records">
+        <label class="campo">
+          <span>Configuración</span>
+          <select id="records-config"></select>
+        </label>
+        <div id="estadisticas-records"></div>
+        <h2>Mejores partidas</h2>
+        <table class="tabla">
+          <thead><tr><th>#</th><th>Nombre</th><th>Por min</th><th>Neto</th><th>Fecha</th></tr></thead>
+          <tbody id="tabla-records"></tbody>
+        </table>
+      </div>
+      <p class="nota">Los récords se guardan en este navegador y dispositivo. El puntaje es el neto por minuto: aciertos (menos fallos, si se penalizan) divididos por la duración.</p>
       <div class="acciones">
         <button id="volver-config" type="button" class="secundario">Volver</button>
       </div>
@@ -171,6 +229,7 @@
   <script src="js/config.js"></script>
   <script src="js/generador.js"></script>
   <script src="js/puntajes.js"></script>
+  <script src="js/estadisticas.js"></script>
   <script src="js/juego.js"></script>
 </body>
 </html>
