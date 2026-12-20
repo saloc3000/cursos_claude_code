@@ -95,6 +95,7 @@ Usamos **Claude Code con el modelo Opus 5.5**, en estos modos:
 | 11 | Probamos el interruptor de modo oscuro en el navegador: funciona bien. | — (prueba manual) |
 | 12 | Creamos el juego de cálculo mental en `juego/`, con récords por configuración guardados en el navegador, tests y una portada (`index.html`) para GitHub Pages. Claude lo probó en Edge sin ventana: partidas, récords, cambio de tema. | **Modo plan** para planificar, luego auto mode para implementar (Opus 5.5) |
 | 13 | Revisamos el código del juego con `/code-review`. Encontró un fallo: si el navegador no dejaba guardar, el juego se congelaba al acabar el tiempo. Lo corregimos para que los resultados se muestren igual, con un aviso de que no se guardó. | Auto mode con el skill `/code-review` (Opus 5.5) |
+| 14 | Hicimos commit (`138bff2`) del juego, la portada y el README, y lo subimos a GitHub. Activamos GitHub Pages (rama `master`, carpeta raíz) y Claude comprobó que la página publicada funciona, repitiendo la prueba completa en Edge sobre la dirección en línea. | Auto mode (Opus 5.5); GitHub Pages activado a mano en la web |
 
 ## Notas
 
