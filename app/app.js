@@ -95,3 +95,36 @@ clearDone.addEventListener("click", () => {
 });
 
 render();
+
+// --- Tema claro / oscuro ---
+
+const THEME_KEY = "tema";
+const themeToggle = document.getElementById("theme-toggle");
+const systemDark = window.matchMedia("(prefers-color-scheme: dark)");
+
+function savedTheme() {
+  try {
+    const value = localStorage.getItem(THEME_KEY);
+    return value === "dark" || value === "light" ? value : null;
+  } catch {
+    return null;
+  }
+}
+
+function applyTheme(theme) {
+  document.documentElement.setAttribute("data-theme", theme);
+  themeToggle.setAttribute("aria-checked", String(theme === "dark"));
+}
+
+themeToggle.addEventListener("click", () => {
+  const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+  applyTheme(next);
+  localStorage.setItem(THEME_KEY, next);
+});
+
+// Mientras el usuario no haya elegido con el interruptor, seguir el tema del sistema.
+systemDark.addEventListener("change", (event) => {
+  if (!savedTheme()) applyTheme(event.matches ? "dark" : "light");
+});
+
+applyTheme(savedTheme() || (systemDark.matches ? "dark" : "light"));

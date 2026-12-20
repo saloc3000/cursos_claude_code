@@ -4,11 +4,26 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Lista de tareas</title>
+  <script>
+    // Aplica el tema antes de pintar la pagina para evitar un destello de tema claro.
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem("tema"); } catch (e) {}
+      var prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      var theme = saved === "dark" || saved === "light" ? saved : (prefersDark ? "dark" : "light");
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <main class="card">
-    <h1>Lista de tareas</h1>
+    <header class="app-header">
+      <h1>Lista de tareas</h1>
+      <button id="theme-toggle" class="theme-toggle" type="button" role="switch" aria-checked="false" aria-label="Modo oscuro" title="Cambiar tema">
+        <span class="theme-toggle-knob" aria-hidden="true"></span>
+      </button>
+    </header>
 
     <form id="task-form" class="task-form">
       <input id="task-input" type="text" placeholder="¿Qué tienes que hacer?" autocomplete="off" required>
