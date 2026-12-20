@@ -123,6 +123,7 @@ Usamos **Claude Code con el modelo Opus 5.5**, en estos modos:
 | 15 | Preguntamos si Claude había revisado TraderMath antes de hacer el juego: no lo había hecho. Lo investigó en la web y comparó sus funciones con las del juego. Elegimos agregar cuatro: más tipos de pregunta, opción múltiple, partidas por número de preguntas con puntaje por minuto, y estadísticas por configuración. | **Modo plan** (Opus 5.5), con búsqueda web |
 | 16 | Implementamos esas cuatro funciones. La gráfica sigue las pautas del skill `dataviz`; su validador obligó a usar un azul un paso más oscuro en modo oscuro. Las partidas antiguas se convierten solas al nuevo formato. Claude lo probó con 14 tests y una partida completa de cada modo en Edge sin ventana. | Auto mode con el skill `dataviz` (Opus 5.5) |
 | 17 | Revisamos el código con `/code-review`. Encontró tres fallos, y los corregimos con tests nuevos. 1) Un fallo en la última pregunta sumaba la pausa de 700 ms a la duración y bajaba el puntaje. 2) La opción múltiple podía ofrecer fracciones negativas con los negativos desactivados. 3) En porcentajes con resultado entero, las opciones incorrectas llevaban decimales y delataban la correcta. | Auto mode con el skill `/code-review` (Opus 5.5) |
+| 18 | Hicimos commit (`1f2e209`) de las funciones nuevas del juego, los arreglos y el README, y lo subimos a GitHub. Claude esperó a que GitHub Pages publicara la versión nueva y repitió la prueba completa en Edge sobre la página en línea, sin errores. | Auto mode (Opus 5.5) |
 
 ## Notas
 
