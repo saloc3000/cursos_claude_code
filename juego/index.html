@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cálculo veloz</title>
+  <script>
+    // Aplica el tema antes de pintar la pagina para evitar un destello de tema claro.
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem("tema"); } catch (e) {}
+      var prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      var theme = saved === "dark" || saved === "light" ? saved : (prefersDark ? "dark" : "light");
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <main class="card">
+    <header class="app-header">
+      <div>
+        <a class="volver" href="../">← Inicio</a>
+        <h1>Cálculo veloz</h1>
+      </div>
+      <button id="theme-toggle" class="theme-toggle" type="button" role="switch" aria-checked="false" aria-label="Modo oscuro" title="Cambiar tema">
+        <span class="theme-toggle-knob" aria-hidden="true"></span>
+      </button>
+    </header>
+
+    <!-- Pantalla 1: configuracion -->
+    <section id="pantalla-config">
+      <form id="form-config" class="config">
+        <fieldset>
+          <legend>Dificultad</legend>
+          <div class="pills">
+            <label><input type="radio" name="dificultad" value="facil"><span>Fácil</span></label>
+            <label><input type="radio" name="dificultad" value="normal"><span>Normal</span></label>
+            <label><input type="radio" name="dificultad" value="dificil"><span>Difícil</span></label>
+            <label><input type="radio" name="dificultad" value="personalizado"><span>Personalizado</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Tiempo</legend>
+          <div class="pills">
+            <label><input type="radio" name="tiempo" value="30"><span>30 s</span></label>
+            <label><input type="radio" name="tiempo" value="60"><span>60 s</span></label>
+            <label><input type="radio" name="tiempo" value="120"><span>120 s</span></label>
+            <label><input type="radio" name="tiempo" value="180"><span>180 s</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Operaciones</legend>
+          <div class="pills">
+            <label><input type="checkbox" name="op" value="+"><span>+ Suma</span></label>
+            <label><input type="checkbox" name="op" value="-"><span>− Resta</span></label>
+            <label><input type="checkbox" name="op" value="x"><span>× Multiplicación</span></label>
+            <label><input type="checkbox" name="op" value="/"><span>÷ División</span></label>
+          </div>
+        </fieldset>
+
+        <div class="grid">
+          <label id="campo-suma" class="campo">
+            <span>Cifras en sumas y restas</span>
+            <select id="cifras-suma">
+              <option value="1">1 cifra</option>
+              <option value="2">2 cifras</option>
+              <option value="3">3 cifras</option>
+              <option value="4">4 cifras</option>
+            </select>
+          </label>
+          <label id="campo-grande" class="campo">
+            <span>× ÷: factor grande</span>
+            <select id="cifras-grande">
+              <option value="1">1 cifra</option>
+              <option value="2">2 cifras</option>
+              <option value="3">3 cifras</option>
+              <option value="4">4 cifras</option>
+            </select>
+          </label>
+          <label id="campo-pequeno" class="campo">
+            <span>× ÷: factor pequeño</span>
+            <select id="cifras-pequeno">
+              <option value="1">1 cifra</option>
+              <option value="2">2 cifras</option>
+            </select>
+          </label>
+          <label class="campo">
+            <span>Decimales</span>
+            <select id="decimales">
+              <option value="0">Sin decimales</option>
+              <option value="1">1 decimal</option>
+              <option value="2">2 decimales</option>
+            </select>
+          </label>
+        </div>
+
+        <label id="campo-negativos" class="check">
+          <input type="checkbox" id="negativos">
+          <span>Permitir resultados negativos en restas</span>
+        </label>
+
+        <label class="campo">
+          <span>Tu nombre (opcional)</span>
+          <input id="nombre" type="text" maxlength="20" placeholder="Anónimo" autocomplete="nickname">
+        </label>
+
+        <p id="resumen-config" class="resumen"></p>
+        <p id="mejor-config" class="mejor"></p>
+        <p id="error-config" class="error" role="alert"></p>
+
+        <div class="acciones">
+          <button id="empezar" type="submit" class="primario">Empezar</button>
+          <button id="ver-records" type="button" class="secundario">Ver récords</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Pantalla 2: partida -->
+    <section id="pantalla-partida" hidden>
+      <div class="marcador">
+        <span>Tiempo: <strong id="tiempo">0</strong> s</span>
+        <span>Aciertos: <strong id="puntaje">0</strong></span>
+      </div>
+      <p id="problema" class="problema" aria-live="polite"></p>
+      <input id="respuesta" class="respuesta" type="text" inputmode="decimal" autocomplete="off" aria-label="Respuesta">
+      <p class="ayuda">Escribe la respuesta; al acertar pasa sola a la siguiente. Puedes usar punto o coma.</p>
+      <div class="acciones">
+        <button id="salir" type="button" class="secundario">Salir sin guardar</button>
+      </div>
+    </section>
+
+    <!-- Pantalla 3: resultados -->
+    <section id="pantalla-resultados" hidden>
+      <p class="final">¡Tiempo!</p>
+      <p class="puntaje-final"><strong id="puntaje-final">0</strong> aciertos</p>
+      <p id="mensaje-record" class="mejor"></p>
+      <p id="resumen-resultado" class="resumen"></p>
+      <h2>Récords con esta configuración</h2>
+      <table class="tabla">
+        <thead><tr><th>#</th><th>Nombre</th><th>Aciertos</th><th>Fecha</th></tr></thead>
+        <tbody id="tabla-resultados"></tbody>
+      </table>
+      <div class="acciones">
+        <button id="otra-vez" type="button" class="primario">Jugar otra vez</button>
+        <button id="cambiar-config" type="button" class="secundario">Cambiar configuración</button>
+      </div>
+    </section>
+
+    <!-- Pantalla 4: records -->
+    <section id="pantalla-records" hidden>
+      <h2>Récords</h2>
+      <p id="sin-records" class="resumen" hidden>Todavía no hay partidas guardadas en este navegador.</p>
+      <label id="campo-records" class="campo">
+        <span>Configuración</span>
+        <select id="records-config"></select>
+      </label>
+      <table id="tabla-records-contenedor" class="tabla">
+        <thead><tr><th>#</th><th>Nombre</th><th>Aciertos</th><th>Fecha</th></tr></thead>
+        <tbody id="tabla-records"></tbody>
+      </table>
+      <p class="nota">Los récords se guardan en este navegador y dispositivo.</p>
+      <div class="acciones">
+        <button id="volver-config" type="button" class="secundario">Volver</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/generador.js"></script>
+  <script src="js/puntajes.js"></script>
+  <script src="js/juego.js"></script>
+</body>
+</html>

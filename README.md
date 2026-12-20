@@ -6,6 +6,8 @@ Este directorio sirve para seguir el curso **Claude Code 101**. Aquí guardamos 
 
 Repositorio en GitHub: https://github.com/saloc3000/cursos_claude_code
 
+Página publicada (GitHub Pages): https://saloc3000.github.io/cursos_claude_code/
+
 ## Objetivos
 
 - Aprender a usar Claude Code desde la terminal.
@@ -39,6 +41,38 @@ Los colores están en variables CSS al principio de `app/styles.css`. El tema os
 
 En oscuro el botón "Agregar" lleva texto oscuro, porque el blanco sobre el azul claro solo daría 2.5:1.
 
+## El juego: Cálculo veloz
+
+En la carpeta [`juego/`](juego/) hay un juego de cálculo mental contrarreloj. Se juega en https://saloc3000.github.io/cursos_claude_code/juego/ o abriendo `juego/index.html` en el navegador.
+
+**Cómo se juega:** aparece una operación y escribes la respuesta. Al acertar pasa sola a la siguiente, sin pulsar Enter. Puedes usar punto o coma para los decimales. Cuando se acaba el tiempo, el puntaje es el número de aciertos.
+
+**Parámetros:**
+
+| Parámetro | Opciones |
+|-----------|----------|
+| Dificultad | Fácil, Normal, Difícil o Personalizado (se marca solo al cambiar cualquier parámetro) |
+| Tiempo | 30, 60, 120 o 180 segundos |
+| Operaciones | Suma, resta, multiplicación y división (al menos una) |
+| Cifras en sumas y restas | 1 a 4 por número |
+| Multiplicación y división | Factor grande de 1 a 4 cifras y factor pequeño de 1 o 2 |
+| Decimales | 0, 1 o 2 (en × y ÷ los lleva solo el factor grande; la división siempre es exacta) |
+| Negativos | Permitir o no resultados negativos en restas |
+
+**Récords por configuración:** cada partida se guarda con su configuración, y los récords solo comparan partidas jugadas con los mismos parámetros. Los parámetros que no afectan a las operaciones elegidas no cuentan; por ejemplo, las cifras de suma no importan si solo juegas multiplicaciones.
+
+**Dónde se guardan:** por ahora en el navegador (`localStorage`), así que cada dispositivo y navegador tiene sus propios récords. Todo el acceso a los datos está en `juego/js/puntajes.js`, con funciones asíncronas, para poder cambiarlo más adelante por una base de datos en la nube sin tocar el resto del juego.
+
+**Archivos:**
+
+- `juego/js/config.js`: dificultades, validación y la clave que identifica cada configuración.
+- `juego/js/generador.js`: genera los problemas y comprueba las respuestas (funciones puras).
+- `juego/js/puntajes.js`: guardar y leer puntajes.
+- `juego/js/juego.js`: pantallas, temporizador y tema claro/oscuro.
+- `juego/tests/generador.test.js`: tests; se ejecutan con `node --test juego/tests/generador.test.js`.
+
+El juego comparte con la app de tareas la paleta de colores y el interruptor de tema, y recuerdan el mismo tema.
+
 ## Bitácora paso a paso
 
 Usamos **Claude Code con el modelo Opus 5.5**, en estos modos:
@@ -57,6 +91,10 @@ Usamos **Claude Code con el modelo Opus 5.5**, en estos modos:
 | 7 | Hicimos commit (`7e6afef`) del `.gitignore`, la app y el README, y lo subimos a GitHub. | Auto mode (Opus 5.5) |
 | 8 | Agregamos modo oscuro con un interruptor en el encabezado. Primero Claude exploró el código, calculó el contraste de la paleta y escribió un plan que aprobamos; después lo implementó. | **Modo plan** para planificar, luego auto mode para implementar (Opus 5.5) |
 | 9 | Hicimos commit (`675e63f`) del modo oscuro y el README, y lo subimos a GitHub. | Auto mode (Opus 5.5) |
+| 10 | Preguntamos si convenía usar SQLite y subir la base a GitHub para ver las tareas nuevas. Conclusión: no sirve en una página estática; decidimos no cambiar nada. | **Modo plan** (Opus 5.5) |
+| 11 | Probamos el interruptor de modo oscuro en el navegador: funciona bien. | — (prueba manual) |
+| 12 | Creamos el juego de cálculo mental en `juego/`, con récords por configuración guardados en el navegador, tests y una portada (`index.html`) para GitHub Pages. Claude lo probó en Edge sin ventana: partidas, récords, cambio de tema. | **Modo plan** para planificar, luego auto mode para implementar (Opus 5.5) |
+| 13 | Revisamos el código del juego con `/code-review`. Encontró un fallo: si el navegador no dejaba guardar, el juego se congelaba al acabar el tiempo. Lo corregimos para que los resultados se muestren igual, con un aviso de que no se guardó. | Auto mode con el skill `/code-review` (Opus 5.5) |
 
 ## Notas
 

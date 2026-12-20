@@ -1,0 +1,388 @@
+/* Misma paleta que la app de tareas (app/styles.css), con contraste WCAG AA en ambos temas. */
+
+:root {
+  color-scheme: light;
+  --bg: #f3f4f6;
+  --card: #ffffff;
+  --text: #1f2937;
+  --muted: #6b7280;
+  --border: #e5e7eb;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --on-accent: #ffffff;
+  --danger: #dc2626;
+  --shadow: rgba(0, 0, 0, 0.08);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #111827;
+  --card: #1f2937;
+  --text: #f3f4f6;
+  --muted: #9ca3af;
+  --border: #4b5563;
+  --accent: #60a5fa;
+  --accent-hover: #93c5fd;
+  --on-accent: #111827;
+  --danger: #f87171;
+  --shadow: rgba(0, 0, 0, 0.4);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 2rem 1rem;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.card {
+  width: 100%;
+  max-width: 620px;
+  background: var(--card);
+  border-radius: 12px;
+  padding: 2rem;
+  box-shadow: 0 4px 16px var(--shadow);
+  transition: background-color 0.2s ease;
+}
+
+/* --- Encabezado e interruptor de tema (igual que la app de tareas) --- */
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.75rem;
+}
+
+h2 {
+  font-size: 1.15rem;
+  margin: 1.5rem 0 0.75rem;
+}
+
+.volver {
+  display: inline-block;
+  margin-bottom: 0.25rem;
+  font-size: 0.85rem;
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.volver:hover {
+  text-decoration: underline;
+}
+
+.theme-toggle {
+  position: relative;
+  flex-shrink: 0;
+  width: 3.5rem;
+  height: 1.9rem;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--bg);
+  cursor: pointer;
+}
+
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.theme-toggle-knob {
+  position: absolute;
+  top: 0.15rem;
+  left: 0.15rem;
+  width: 1.5rem;
+  height: 1.5rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50%;
+  background: var(--card);
+  box-shadow: 0 1px 3px var(--shadow);
+  font-size: 0.85rem;
+  line-height: 1;
+  transition: transform 0.2s ease;
+}
+
+.theme-toggle[aria-checked="true"] .theme-toggle-knob {
+  transform: translateX(1.6rem);
+}
+
+.theme-toggle-knob::before {
+  content: "☀️";
+}
+
+.theme-toggle[aria-checked="true"] .theme-toggle-knob::before {
+  content: "🌙";
+}
+
+/* --- Configuracion --- */
+fieldset {
+  border: none;
+  margin: 0 0 1.25rem;
+  padding: 0;
+}
+
+legend,
+.campo > span {
+  display: block;
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin-bottom: 0.5rem;
+}
+
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.pills label {
+  position: relative;
+}
+
+/* El input queda accesible por teclado pero invisible; se ve la "pastilla". */
+.pills input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  margin: 0;
+  cursor: pointer;
+}
+
+.pills span {
+  display: inline-block;
+  padding: 0.45rem 0.85rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  user-select: none;
+}
+
+.pills input:checked + span {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+
+.pills input:focus-visible + span {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.campo {
+  display: block;
+  margin-bottom: 1.25rem;
+}
+
+.grid .campo {
+  margin-bottom: 0;
+}
+
+.campo.desactivado {
+  opacity: 0.45;
+}
+
+select,
+input[type="text"] {
+  width: 100%;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 1rem;
+  color: var(--text);
+  background: var(--card);
+}
+
+select:focus,
+input[type="text"]:focus {
+  outline: 2px solid var(--accent);
+  border-color: transparent;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+  cursor: pointer;
+}
+
+.check.desactivado {
+  opacity: 0.45;
+}
+
+.check input {
+  width: 1.1rem;
+  height: 1.1rem;
+  accent-color: var(--accent);
+}
+
+.resumen,
+.nota,
+.ayuda {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.mejor {
+  font-weight: 600;
+}
+
+.error {
+  color: var(--danger);
+  font-weight: 600;
+  min-height: 1em;
+}
+
+.error:empty,
+.mejor:empty {
+  display: none;
+}
+
+/* --- Botones --- */
+.acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.primario,
+.secundario {
+  padding: 0.65rem 1.2rem;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.primario {
+  border: none;
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.primario:hover {
+  background: var(--accent-hover);
+}
+
+.primario:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.secundario {
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text);
+}
+
+.secundario:hover {
+  border-color: var(--accent);
+}
+
+/* --- Partida --- */
+.marcador {
+  display: flex;
+  justify-content: space-between;
+  font-size: 1.05rem;
+}
+
+.problema {
+  margin: 2.5rem 0 1.5rem;
+  text-align: center;
+  font-size: clamp(2rem, 8vw, 3rem);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+input.respuesta {
+  display: block;
+  max-width: 260px;
+  margin: 0 auto;
+  font-size: 1.6rem;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.ayuda {
+  text-align: center;
+}
+
+/* --- Resultados y records --- */
+.final {
+  margin: 0;
+  text-align: center;
+  color: var(--muted);
+}
+
+.puntaje-final {
+  margin: 0.25rem 0 0.5rem;
+  text-align: center;
+  font-size: 1.25rem;
+}
+
+.puntaje-final strong {
+  font-size: 3rem;
+  display: block;
+}
+
+#mensaje-record,
+#resumen-resultado {
+  text-align: center;
+}
+
+.tabla {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.tabla th,
+.tabla td {
+  padding: 0.5rem;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+
+.tabla th {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.tabla td:nth-child(3) {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabla tr.actual td {
+  color: var(--accent);
+}
