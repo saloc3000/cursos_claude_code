@@ -56,6 +56,7 @@ Usamos **Claude Code con el modelo Opus 5.5**, en estos modos:
 | 6 | Creamos la app de lista de tareas en `app/` (sin modo oscuro). | Auto mode (Opus 5.5) |
 | 7 | Hicimos commit (`7e6afef`) del `.gitignore`, la app y el README, y lo subimos a GitHub. | Auto mode (Opus 5.5) |
 | 8 | Agregamos modo oscuro con un interruptor en el encabezado. Primero Claude exploró el código, calculó el contraste de la paleta y escribió un plan que aprobamos; después lo implementó. | **Modo plan** para planificar, luego auto mode para implementar (Opus 5.5) |
+| 9 | Hicimos commit (`675e63f`) del modo oscuro y el README, y lo subimos a GitHub. | Auto mode (Opus 5.5) |
 
 ## Notas
 
