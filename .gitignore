@@ -1,0 +1,37 @@
+# --- Sistema operativo ---
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.DS_Store
+
+# --- Editores ---
+.vscode/
+.idea/
+*.swp
+*~
+
+# --- Secretos y variables de entorno ---
+.env
+.env.*
+!.env.example
+
+# --- Claude Code (configuracion local y personal) ---
+.claude/settings.local.json
+CLAUDE.local.md
+
+# --- Node.js ---
+node_modules/
+npm-debug.log*
+
+# --- Python ---
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# --- Archivos temporales y logs ---
+*.log
+*.tmp
+dist/
+build/

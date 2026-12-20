@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lista de tareas</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="card">
+    <h1>Lista de tareas</h1>
+
+    <form id="task-form" class="task-form">
+      <input id="task-input" type="text" placeholder="¿Qué tienes que hacer?" autocomplete="off" required>
+      <button type="submit">Agregar</button>
+    </form>
+
+    <ul id="task-list" class="task-list"></ul>
+
+    <footer class="summary">
+      <span id="task-count">0 tareas pendientes</span>
+      <button id="clear-done" class="link-button" type="button">Borrar completadas</button>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
